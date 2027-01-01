@@ -365,6 +365,15 @@ function handle(string $method, string $path, array $in): array
     throw new ApiError(404, 'Not found.');
 }
 
+/** The part of the address after the folder this API lives in, such as /api or /api/roster. */
+function api_path(): string
+{
+    $path = (string) parse_url((string) $_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $script = (string) $_SERVER['SCRIPT_NAME'];
+    $folder = PHP_SAPI !== 'cli-server' && str_ends_with($script, '/index.php') ? dirname($script) : '/api';
+    return str_starts_with("$path/", "$folder/") ? substr($path, strlen($folder)) : $path;
+}
+
 function serve(): void
 {
     ini_set('display_errors', '0');
@@ -374,7 +383,7 @@ function serve(): void
     try {
         start_session();
         $method = (string) $_SERVER['REQUEST_METHOD'];
-        $path = trim(preg_replace('#\A/api#', '', (string) parse_url((string) $_SERVER['REQUEST_URI'], PHP_URL_PATH)) ?? '', '/');
+        $path = trim(api_path(), '/');
         $in = [];
         if ($method !== 'GET') {
             if (!hash_equals($_SESSION['csrf'], (string) ($_SERVER['HTTP_X_CSRF'] ?? ''))) {

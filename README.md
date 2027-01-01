@@ -30,21 +30,38 @@ For development with live reload, use `npm run dev` and open http://localhost:30
 
 If Groq retires a model, change its name in the same file. The model that reads screenshots is a Groq preview model, so this may happen without much notice.
 
-## Put it on cPanel
+## Put it online
 
-The app needs its own domain or subdomain, with HTTPS. It will not work in a subfolder.
+### PHP on cPanel
 
-1. Run `npm run package`.
-2. Upload what is inside `dist/public_html` to the domain's web folder, including the hidden `.htaccess` files.
-3. Upload `dist/roster-app` **beside** that web folder, not inside it. It holds passwords and the Groq key.
-4. In `roster-app`, copy `config.example.php` to `config.php` and add your Groq key.
-5. Open the site, then read the setup code from `roster-app/data/setup-code.txt` in File Manager.
+Clone into your home folder, **not** a web folder, then link the web folder to it. In the cPanel Terminal:
 
-To update, upload both again. Your `config.php` and `data` folder are not in the package, so keep the ones on the server.
+```sh
+git clone https://github.com/apreezofficial/rccg-roastertable.git ~/rccg-roastertable
+php ~/rccg-roastertable/backend/bin/install.php ~/api.preciousadedokun.com.ng/api/roster
+```
+
+It prints the setup code for the super admin. Put the Groq key in `~/rccg-roastertable/backend/config.php`.
+
+To update:
+
+```sh
+git -C ~/rccg-roastertable pull
+```
+
+The database and `config.php` are ignored by Git, so a pull never touches them.
+
+### Website on Vercel
+
+Import the repo. `vercel.json` sends `/api` to the PHP folder above, so browsers see one site. Change the address there if the PHP moves.
+
+### Everything on one cPanel domain
+
+`npm run package` makes `dist/public_html` for the web folder, and `dist/roster-app` to upload beside it, not inside it. This needs its own domain or subdomain. Copy `config.example.php` to `config.php` in `roster-app`. The setup code is in `roster-app/data/setup-code.txt` after you first open the site.
 
 ## Back up
 
-Everything is in `data/roster.sqlite` (in `backend` locally, in `roster-app` on a host). Download a copy when nobody is saving. To restore, put it back.
+Everything is in `data/roster.sqlite` inside `backend`, or `roster-app` if you uploaded the package. Download a copy when nobody is saving. To restore, put it back.
 
 ## Test
 
