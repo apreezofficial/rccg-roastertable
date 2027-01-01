@@ -1,0 +1,55 @@
+.sheet { box-sizing: border-box; padding: 26px 30px; background: var(--s-paper); color: var(--s-text); font-size: 13.5px; line-height: 1.22; font-weight: 700; text-align: left; }
+.f-serif { font-family: Tinos, 'Times New Roman', serif; }
+.f-sans { font-family: 'Hanken Grotesk Variable', sans-serif; }
+.f-slab { font-family: 'Zilla Slab', serif; }
+.sheet header { position: relative; text-align: center; margin-bottom: 8px; }
+.sheet h1 { margin: 0 0 8px; color: var(--s-title); font: inherit; font-size: 20px; line-height: 1.15; }
+.sheet header p { margin: 0; font-size: 16px; }
+.sheet header p b, .sheet .tint { color: var(--s-label); }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sheet th { padding: 5px 6px; background: var(--s-headBg); color: var(--s-headText); text-align: center; text-transform: uppercase; font-size: 12.5px; overflow-wrap: anywhere; }
+.sheet th, .sheet td { border: 2px solid var(--s-border); }
+.sheet td { padding: 5px 6px 6px; vertical-align: top; overflow-wrap: break-word; }
+.sheet td.sunday { background: var(--s-sunday); }
+.sheet .duties { display: flex; flex-wrap: wrap; gap: 0 18px; padding-left: 10px; }
+.sheet .duties b { color: var(--s-role); }
+.sheet td:not(.sunday) .duties { padding-left: 0; }
+.sheet td:not(.sunday) .programme { display: block; }
+.sheet footer { margin-top: 8px; padding-left: 58px; text-indent: -50px; color: var(--s-note); font-size: 15px; }
+.sheet footer b { color: var(--s-noteLabel); }
+.sheet footer i { color: var(--s-time); font-style: normal; }
+.sheet td[role='button'] { cursor: pointer; }
+.sheet td[role='button']:hover { box-shadow: inset 0 0 0 2px #ffb81c; }
+.sheet td.picked { box-shadow: inset 0 0 0 4px #ffb81c; outline: none; }
+.sheet td.changed { box-shadow: inset 0 0 0 4px #24a06b; }
+
+/* Adire: indigo band of cloth over a washed page */
+.d-adire { padding: 0 0 22px; font-weight: 600; }
+.d-adire header { margin: 0 0 16px; padding: 24px 30px 22px; background: #17235c; overflow: hidden; }
+.d-adire header h1, .d-adire header p { position: relative; }
+.d-adire .sheet-cloth { position: absolute; inset: 0; width: 100%; height: 100%; color: #4c66cf; opacity: .5; }
+.d-adire h1 { font-family: 'Bowlby One', sans-serif; font-weight: 400; font-size: 27px; }
+.d-adire header p { color: #fff; font-size: 15px; }
+.d-adire table { width: calc(100% - 48px); margin: 0 24px; }
+.d-adire th, .d-adire td { border-width: 1px; }
+.d-adire .date { font-family: 'Bowlby One', sans-serif; font-weight: 400; color: var(--s-role); font-size: 15px; }
+.d-adire footer { margin: 14px 30px 0; }
+
+/* Harvest: no upright lines, wide-open rows */
+.d-harvest { font-weight: 500; font-size: 14px; }
+.d-harvest header { text-align: left; border-bottom: 6px solid var(--s-title); padding-bottom: 12px; margin-bottom: 0; }
+.d-harvest h1 { font-size: 34px; font-weight: 700; line-height: 1; }
+.d-harvest header p b, .d-harvest .duties b, .d-harvest .programme, .d-harvest footer b { font-weight: 700; }
+.d-harvest th, .d-harvest td { border-width: 0 0 1px; }
+.d-harvest th { text-align: left; }
+.d-harvest .date { font-size: 21px; font-weight: 700; line-height: 1; color: var(--s-title); }
+
+/* Hymn board: number cards slotted into dark wood */
+.d-board { font-weight: 500; font-size: 14px; }
+.d-board h1 { font-family: 'Bowlby One', sans-serif; font-weight: 400; font-size: 28px; }
+.d-board table { border-collapse: separate; border-spacing: 5px; }
+.d-board th { border: 0; }
+.d-board td { border-width: 1px; }
+.d-board td.blank { border-style: dashed; opacity: .4; }
+.d-board .date { display: inline-block; min-width: 19px; margin: 0 3px 3px 0; padding: 2px 4px; background: #fff6e3; color: #1b100b; font-family: 'Bowlby One', sans-serif; font-weight: 400; font-size: 14px; line-height: 1.1; text-align: center; }
+.d-board .programme, .d-board .duties b { font-weight: 700; }

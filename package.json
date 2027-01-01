@@ -1,0 +1,33 @@
+{
+  "name": "rccg-roster",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "php -S 127.0.0.1:8081 backend/router.php & next dev",
+    "build": "next build",
+    "serve": "php backend/bin/setup-code.php && php -S 127.0.0.1:8080 -t out backend/router.php",
+    "start": "npm run build && npm run serve",
+    "test": "node --import tsx --test tests/*.test.ts && php backend/tests/run.php",
+    "typecheck": "next typegen && tsc --noEmit",
+    "package": "next build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@fontsource/bowlby-one": "^6.0.0",
+    "@fontsource/tinos": "^6.0.2",
+    "@fontsource/zilla-slab": "^6.0.0",
+    "html-to-image": "^2.3.105",
+    "jspdf": "^4.2.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}
