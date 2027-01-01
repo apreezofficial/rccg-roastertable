@@ -1,6 +1,9 @@
 export const celebrationYear = 2027;
 
-export function celebrationWindow(timeZone) {
+type CelebrationWindow = { start: number; end: number };
+export type CelebrationState = 'regular' | 'countdown' | 'celebrating';
+
+export function celebrationWindow(timeZone: string): CelebrationWindow {
   const date = new Intl.DateTimeFormat('en', {
     timeZone,
     calendar: 'gregory',
@@ -10,7 +13,7 @@ export function celebrationWindow(timeZone) {
     day: 'numeric',
   });
 
-  function localMidnight(day) {
+  function localMidnight(day: number) {
     // Find the first instant on or after the target local date. This also
     // handles time zones whose offset changes at midnight.
     let low = Date.UTC(celebrationYear, 0, day - 1);
@@ -28,7 +31,7 @@ export function celebrationWindow(timeZone) {
   return { start: localMidnight(1), end: localMidnight(2) };
 }
 
-export function celebrationState(now, { start, end }) {
+export function celebrationState(now: number, { start, end }: CelebrationWindow): CelebrationState {
   if (now < start) return start - now <= 7 * 86400000 ? 'countdown' : 'regular';
   return now < end ? 'celebrating' : 'regular';
 }

@@ -6,9 +6,10 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --import tsx --test tests/*.test.ts",
     "build": "next build",
-    "serve": "php -S 127.0.0.1:8080 -t out backend/router.php"
+    "serve": "php -S 127.0.0.1:8080 -t out backend/router.php",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -21,8 +22,15 @@
   "homepage": "https://github.com/apreezofficial/rccg-roastertable#readme",
   "dependencies": {
     "next": "16.5.3",
-    "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.18",
+    "typescript": "7.1.2"
+  }
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { celebrationState, celebrationWindow } from '../app/new-year.mjs';
+import { celebrationState, celebrationWindow } from '../app/new-year';
 
 const windows = [
   ['Pacific/Kiritimati', '2026-12-31T10:00:00Z', '2027-01-01T10:00:00Z'],

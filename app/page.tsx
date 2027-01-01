@@ -1,7 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { celebrationState, celebrationWindow } from './new-year.mjs';
+import type { CSSProperties } from 'react';
+import { celebrationState, celebrationWindow, type CelebrationState } from './new-year';
+import { isRosterData, type RosterData } from './roster-data';
+
+type RosterProps = {
+  data: RosterData | null;
+  failed: boolean;
+  reload: () => void;
+};
+
+type FireworkRayStyle = CSSProperties & {
+  '--angle': string;
+  '--length': string;
+};
 
 const sparks = Array.from({ length: 24 }, (_, index) => ({
   left: (index * 137 + 19) % 100,
@@ -9,7 +22,7 @@ const sparks = Array.from({ length: 24 }, (_, index) => ({
   size: index % 7 === 0 ? 5 : 2,
 }));
 
-function Icon({ kind }) {
+function Icon({ kind }: { kind: 'calendar' | 'arrow' | 'spark' }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       {kind === 'calendar' && <><rect x="4" y="6" width="16" height="15" rx="2" /><path d="M8 3v6m8-6v6M4 11h16m-12 5h2m4 0h2" /></>}
@@ -19,9 +32,9 @@ function Icon({ kind }) {
   );
 }
 
-function Countdown({ remaining }) {
+function Countdown({ remaining }: { remaining: number }) {
   const seconds = Math.max(0, Math.ceil(remaining / 1000));
-  const units = [
+  const units: [string, number][] = [
     ['Days', Math.floor(seconds / 86400)],
     ['Hours', Math.floor(seconds / 3600) % 24],
     ['Minutes', Math.floor(seconds / 60) % 60],
@@ -35,7 +48,7 @@ function Countdown({ remaining }) {
   );
 }
 
-function Fireworks({ replay }) {
+function Fireworks({ replay }: { replay: number }) {
   return (
     <div className={replay ? 'fireworks replay' : 'fireworks'} aria-hidden="true">
       {sparks.map(({ left, top, size }, index) => (
@@ -43,16 +56,20 @@ function Fireworks({ replay }) {
       ))}
       {[0, 1, 2].map((burst) => (
         <div className={'burst burst-' + burst} key={burst}>
-          {Array.from({ length: 24 }, (_, ray) => (
-            <i className="ray" key={ray} style={{ '--angle': (ray * 15) + 'deg', '--length': (ray % 3 === 0 ? 36 : 22) + '%' }} />
-          ))}
+          {Array.from({ length: 24 }, (_, ray) => {
+            const style: FireworkRayStyle = {
+              '--angle': (ray * 15) + 'deg',
+              '--length': (ray % 3 === 0 ? 36 : 22) + '%',
+            };
+            return <i className="ray" key={ray} style={style} />;
+          })}
         </div>
       ))}
     </div>
   );
 }
 
-function Roster({ data, failed, reload }) {
+function Roster({ data, failed, reload }: RosterProps) {
   const [team, setTeam] = useState('');
   const services = data?.services ?? [];
   const teams = [...new Set(services.flatMap(service => service.assignments.map(assignment => assignment.team)))].sort();
@@ -112,16 +129,16 @@ function Roster({ data, failed, reload }) {
 export default function Home() {
   const [pulse, setPulse] = useState(0);
   const [replay, setReplay] = useState(0);
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<RosterData | null>(null);
   const [failed, setFailed] = useState(false);
-  const [clock, setClock] = useState({ state: 'regular', remaining: 0 });
+  const [clock, setClock] = useState<{ state: CelebrationState; remaining: number }>({ state: 'regular', remaining: 0 });
 
   useEffect(() => {
     const controller = new AbortController();
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const window = celebrationWindow(timeZone);
     let clockOffset = 0;
-    let timer;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     function updateClock() {
       clearTimeout(timer);
@@ -147,9 +164,9 @@ export default function Home() {
         if (!response.ok) throw new Error('Roster unavailable');
         return response.json();
       })
-      .then(roster => {
+      .then((roster: unknown) => {
         if (controller.signal.aborted) return;
-        if (!Number.isFinite(roster.serverTime) || !Array.isArray(roster.services)) throw new Error('Invalid roster');
+        if (!isRosterData(roster)) throw new Error('Invalid roster');
         const roundTrip = performance.now() - requestStartedAt;
         clockOffset = roster.serverTime + roundTrip / 2 - Date.now();
         updateClock();

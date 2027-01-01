@@ -1,6 +1,6 @@
 # RCCG Service Roster
 
-A Next.js frontend and vanilla PHP API for publishing church service assignments. Each visitor sees the New Year countdown during the seven days before January 1, 2027. The celebration starts at their local midnight and ends when their calendar reaches January 2. Service times appear in the roster’s configured time zone.
+A Next.js and TypeScript frontend and vanilla PHP API for publishing church service assignments. Each visitor sees the New Year countdown during the seven days before January 1, 2027. The celebration starts at their local midnight and ends when their calendar reaches January 2. Service times appear in the roster’s configured time zone.
 
 ## Run locally
 
@@ -9,6 +9,7 @@ Use Node.js 20.9 or later and PHP 8.1 or later.
 ```sh
 npm ci
 npm test
+npm run typecheck
 npm run build
 npm run serve
 ```
