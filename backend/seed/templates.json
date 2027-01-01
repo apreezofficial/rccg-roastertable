@@ -1,0 +1,566 @@
+[
+ {
+  "name": "Ministers’ Calendar",
+  "doc": {
+   "title": "{MONTH} {YEAR} MINISTERS’ CALENDAR",
+   "header": [
+    {
+     "label": "THEME",
+     "value": "GROWTH BY THE WORD",
+     "tint": false
+    },
+    {
+     "label": "TEXT",
+     "value": "1 PETER 2:1-10",
+     "tint": false
+    },
+    {
+     "label": "HYMN",
+     "value": "I AM PRESSING ON THE UPWARD WAY",
+     "tint": true
+    }
+   ],
+   "noteLabel": "NOTE",
+   "note": "OPEN HEAVEN (OH) 9-9:15 AM SUNDAY SCHOOL 9:15-10:15 AM WORSHIP SERVICE Starts 10:16 AM Worship/praises (15 mins) OP- OPENING PRAYER (5 mins) HYMN (5 mins) T- TESTIMONY (5 mins) A- ANNOUNCEMENT (5 mins) TO- TITHES and OFFERING (5 min) P- PREACHING (40 mins) B- BENEDICTION",
+   "style": {
+    "design": "classic",
+    "font": "serif",
+    "colors": {
+     "paper": "#ffffff",
+     "title": "#000000",
+     "label": "#45a9e0",
+     "text": "#000000",
+     "role": "#a61c1c",
+     "border": "#000000",
+     "headBg": "#ffffff",
+     "headText": "#000000",
+     "sunday": "#ffffff",
+     "noteLabel": "#e8291c",
+     "note": "#0b1f5c",
+     "time": "#3fa653"
+    },
+    "widths": [
+     24,
+     10.5,
+     11,
+     16.5,
+     12.5,
+     12.5,
+     13
+    ]
+   },
+   "week": [
+    {
+     "titles": [
+      "THANKSGIVING SERVICE",
+      "CARE SERVICE",
+      "WORSHIP SERVICE",
+      "ANOINTING SERVICE",
+      "ANOINTING SERVICE"
+     ],
+     "lines": [
+      {
+       "role": "OH",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "P",
+       "name": "",
+       "beside": true
+      },
+      {
+       "role": "TO",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "OP",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "T",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "P",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "B",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "A",
+       "name": "",
+       "beside": false
+      }
+     ]
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [
+      "FAITH CLINIC",
+      "DIGGING DEEP",
+      "FAITH CLINIC",
+      "DIGGING DEEP",
+      "FAITH CLINIC"
+     ],
+     "lines": [
+      {
+       "role": "",
+       "name": "",
+       "beside": false
+      }
+     ]
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "Adire",
+  "doc": {
+   "title": "{MONTH} {YEAR} MINISTERS’ CALENDAR",
+   "header": [
+    {
+     "label": "THEME",
+     "value": "GROWTH BY THE WORD",
+     "tint": false
+    },
+    {
+     "label": "TEXT",
+     "value": "1 PETER 2:1-10",
+     "tint": false
+    },
+    {
+     "label": "HYMN",
+     "value": "I AM PRESSING ON THE UPWARD WAY",
+     "tint": true
+    }
+   ],
+   "noteLabel": "NOTE",
+   "note": "OPEN HEAVEN (OH) 9-9:15 AM SUNDAY SCHOOL 9:15-10:15 AM WORSHIP SERVICE Starts 10:16 AM Worship/praises (15 mins) OP- OPENING PRAYER (5 mins) HYMN (5 mins) T- TESTIMONY (5 mins) A- ANNOUNCEMENT (5 mins) TO- TITHES and OFFERING (5 min) P- PREACHING (40 mins) B- BENEDICTION",
+   "style": {
+    "design": "adire",
+    "font": "sans",
+    "colors": {
+     "paper": "#f6f8fd",
+     "title": "#ffffff",
+     "label": "#ffcf5c",
+     "text": "#17235c",
+     "role": "#2f46b5",
+     "border": "#b9c5e6",
+     "headBg": "#2f46b5",
+     "headText": "#ffffff",
+     "sunday": "#e3e9f8",
+     "noteLabel": "#c8401f",
+     "note": "#17235c",
+     "time": "#2f46b5"
+    },
+    "widths": [
+     24,
+     10.5,
+     11,
+     16.5,
+     12.5,
+     12.5,
+     13
+    ]
+   },
+   "week": [
+    {
+     "titles": [
+      "THANKSGIVING SERVICE",
+      "CARE SERVICE",
+      "WORSHIP SERVICE",
+      "ANOINTING SERVICE",
+      "ANOINTING SERVICE"
+     ],
+     "lines": [
+      {
+       "role": "OH",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "P",
+       "name": "",
+       "beside": true
+      },
+      {
+       "role": "TO",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "OP",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "T",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "P",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "B",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "A",
+       "name": "",
+       "beside": false
+      }
+     ]
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [
+      "FAITH CLINIC",
+      "DIGGING DEEP",
+      "FAITH CLINIC",
+      "DIGGING DEEP",
+      "FAITH CLINIC"
+     ],
+     "lines": [
+      {
+       "role": "",
+       "name": "",
+       "beside": false
+      }
+     ]
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "Harvest",
+  "doc": {
+   "title": "{MONTH} {YEAR} MINISTERS’ CALENDAR",
+   "header": [
+    {
+     "label": "THEME",
+     "value": "GROWTH BY THE WORD",
+     "tint": false
+    },
+    {
+     "label": "TEXT",
+     "value": "1 PETER 2:1-10",
+     "tint": false
+    },
+    {
+     "label": "HYMN",
+     "value": "I AM PRESSING ON THE UPWARD WAY",
+     "tint": true
+    }
+   ],
+   "noteLabel": "NOTE",
+   "note": "OPEN HEAVEN (OH) 9-9:15 AM SUNDAY SCHOOL 9:15-10:15 AM WORSHIP SERVICE Starts 10:16 AM Worship/praises (15 mins) OP- OPENING PRAYER (5 mins) HYMN (5 mins) T- TESTIMONY (5 mins) A- ANNOUNCEMENT (5 mins) TO- TITHES and OFFERING (5 min) P- PREACHING (40 mins) B- BENEDICTION",
+   "style": {
+    "design": "harvest",
+    "font": "slab",
+    "colors": {
+     "paper": "#fffdf5",
+     "title": "#14532d",
+     "label": "#b45309",
+     "text": "#1c2b1f",
+     "role": "#b45309",
+     "border": "#cfd8c4",
+     "headBg": "#14532d",
+     "headText": "#fff7d6",
+     "sunday": "#f1f6e4",
+     "noteLabel": "#b91c1c",
+     "note": "#1c2b1f",
+     "time": "#15803d"
+    },
+    "widths": [
+     24,
+     10.5,
+     11,
+     16.5,
+     12.5,
+     12.5,
+     13
+    ]
+   },
+   "week": [
+    {
+     "titles": [
+      "THANKSGIVING SERVICE",
+      "CARE SERVICE",
+      "WORSHIP SERVICE",
+      "ANOINTING SERVICE",
+      "ANOINTING SERVICE"
+     ],
+     "lines": [
+      {
+       "role": "OH",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "P",
+       "name": "",
+       "beside": true
+      },
+      {
+       "role": "TO",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "OP",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "T",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "P",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "B",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "A",
+       "name": "",
+       "beside": false
+      }
+     ]
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [
+      "FAITH CLINIC",
+      "DIGGING DEEP",
+      "FAITH CLINIC",
+      "DIGGING DEEP",
+      "FAITH CLINIC"
+     ],
+     "lines": [
+      {
+       "role": "",
+       "name": "",
+       "beside": false
+      }
+     ]
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    }
+   ]
+  }
+ },
+ {
+  "name": "Hymn Board",
+  "doc": {
+   "title": "{MONTH} {YEAR} MINISTERS’ CALENDAR",
+   "header": [
+    {
+     "label": "THEME",
+     "value": "GROWTH BY THE WORD",
+     "tint": false
+    },
+    {
+     "label": "TEXT",
+     "value": "1 PETER 2:1-10",
+     "tint": false
+    },
+    {
+     "label": "HYMN",
+     "value": "I AM PRESSING ON THE UPWARD WAY",
+     "tint": true
+    }
+   ],
+   "noteLabel": "NOTE",
+   "note": "OPEN HEAVEN (OH) 9-9:15 AM SUNDAY SCHOOL 9:15-10:15 AM WORSHIP SERVICE Starts 10:16 AM Worship/praises (15 mins) OP- OPENING PRAYER (5 mins) HYMN (5 mins) T- TESTIMONY (5 mins) A- ANNOUNCEMENT (5 mins) TO- TITHES and OFFERING (5 min) P- PREACHING (40 mins) B- BENEDICTION",
+   "style": {
+    "design": "board",
+    "font": "slab",
+    "colors": {
+     "paper": "#2b1a12",
+     "title": "#fff1d6",
+     "label": "#ffb84d",
+     "text": "#fff1d6",
+     "role": "#ffb84d",
+     "border": "#5b3d2c",
+     "headBg": "#1b100b",
+     "headText": "#ffdca3",
+     "sunday": "#38231a",
+     "noteLabel": "#ff8a5c",
+     "note": "#f0dcc0",
+     "time": "#ffb84d"
+    },
+    "widths": [
+     24,
+     10.5,
+     11,
+     16.5,
+     12.5,
+     12.5,
+     13
+    ]
+   },
+   "week": [
+    {
+     "titles": [
+      "THANKSGIVING SERVICE",
+      "CARE SERVICE",
+      "WORSHIP SERVICE",
+      "ANOINTING SERVICE",
+      "ANOINTING SERVICE"
+     ],
+     "lines": [
+      {
+       "role": "OH",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "P",
+       "name": "",
+       "beside": true
+      },
+      {
+       "role": "TO",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "OP",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "T",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "P",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "B",
+       "name": "",
+       "beside": false
+      },
+      {
+       "role": "A",
+       "name": "",
+       "beside": false
+      }
+     ]
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [
+      "FAITH CLINIC",
+      "DIGGING DEEP",
+      "FAITH CLINIC",
+      "DIGGING DEEP",
+      "FAITH CLINIC"
+     ],
+     "lines": [
+      {
+       "role": "",
+       "name": "",
+       "beside": false
+      }
+     ]
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    },
+    {
+     "titles": [],
+     "lines": []
+    }
+   ]
+  }
+ }
+]
