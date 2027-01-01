@@ -1,6 +1,10 @@
 node_modules/
 .next/
 out/
+dist/
 .env*
 next-env.d.ts
 *.tsbuildinfo
+.DS_Store
+backend/config.php
+backend/data/
