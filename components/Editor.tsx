@@ -166,7 +166,7 @@ function Editor({ kind, id, start }: { kind: Kind; id: number; start: Loaded }) 
       <header className="editbar">
         <button className="icon" onClick={() => (dirty ? setLeaving(true) : router.push(home))} aria-label="Back">←</button>
         {kind === 'roster'
-          ? <button className="month" onClick={() => setMoving({ year: sheet.year, month: sheet.month })} disabled={!!proposal} aria-label={`${monthName(sheet)}, change month`}>{monthName(sheet)}</button>
+          ? <button className="month" onClick={() => setMoving({ year: sheet.year, month: sheet.month })} disabled={!!proposal} aria-label={`${monthName(sheet)}, change month`}><span className="long">{monthName(sheet)}</span><span className="short">{monthName(sheet).replace(/^(...)\S*/, '$1')}</span></button>
           : <input className="month" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} aria-label="Template name" />}
         <span className="gap" />
         <button className="icon" onClick={undo} disabled={!past.length || !!proposal} aria-label="Undo">↺</button>
