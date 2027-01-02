@@ -51,7 +51,7 @@ function db(): PDO
     ]);
     $pdo->exec('PRAGMA busy_timeout = 5000');
     $pdo->exec('PRAGMA foreign_keys = ON');
-    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 2) {
+    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 3) {
         migrate($pdo);
     }
     return $pdo;
@@ -105,7 +105,16 @@ function migrate(PDO $pdo): void
                 $renew->execute([encode_doc(clean_doc('template', $seed['doc'])), time(), $seed['name']]);
             }
         }
-        $pdo->exec('PRAGMA user_version = 2');
+        if ($version === 2) {
+            // The redesigned default, unless someone has edited theirs.
+            $pdo->prepare('UPDATE templates SET doc = ?, updated_at = ? WHERE name = ? AND version = 1')
+                ->execute([encode_doc(clean_doc('template', $seeds[0]['doc'])), time(), $seeds[0]['name']]);
+            // CHT was spelled out wrongly in the note that came with version 2.
+            foreach (['templates', 'rosters'] as $table) {
+                $pdo->exec("UPDATE $table SET doc = replace(doc, 'CONGREGATIONAL HYMN & TITHE', 'CONGREGATIONAL HYMN & TITLE')");
+            }
+        }
+        $pdo->exec('PRAGMA user_version = 3');
         $pdo->exec('COMMIT');
     } catch (Throwable $e) {
         $pdo->exec('ROLLBACK');

@@ -1,6 +1,7 @@
 'use client';
 import { useId, useState } from 'react';
 import { dutyCount, onWeek, WEEKDAYS, type Cell, type ColorKey, type Design, type Font, type Heading, type Line, type RosterDoc, type Style, type TemplateDoc } from '@/lib/roster';
+import seeds from '@/backend/seed/templates.json';
 import { Field } from './ui';
 
 const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th'];
@@ -76,7 +77,9 @@ export function PagePanel({ doc, onChange }: { doc: RosterDoc | TemplateDoc; onC
   );
 }
 
-const DESIGNS: [Design, string][] = [['classic', 'Classic'], ['adire', 'Adire'], ['harvest', 'Harvest'], ['board', 'Hymn board']];
+// Picking a layout brings the colours and widths it was drawn with.
+const preset = (design: Design) => seeds.find((t) => t.doc.style.design === design)!.doc.style as Style;
+const DESIGNS: [Design, string][] = [['vestry', 'Vestry'], ['classic', 'Classic'], ['adire', 'Adire'], ['harvest', 'Harvest'], ['board', 'Hymn board']];
 const FONTS: [Font, string][] = [['serif', 'Times'], ['sans', 'Clean'], ['slab', 'Slab']];
 const COLORS: [ColorKey, string][] = [
   ['paper', 'Page'], ['title', 'Title'], ['label', 'Heading labels'], ['text', 'Names and dates'], ['role', 'Roles'], ['border', 'Lines'],
@@ -86,7 +89,7 @@ const COLORS: [ColorKey, string][] = [
 export function StylePanel({ style, onChange }: { style: Style; onChange: (style: Style, key: string) => void }) {
   return (
     <>
-      <fieldset><legend>Layout</legend><div className="chips">{DESIGNS.map(([key, label]) => <button key={key} aria-pressed={style.design === key} onClick={() => onChange({ ...style, design: key }, '')}>{label}</button>)}</div></fieldset>
+      <fieldset><legend>Layout</legend><div className="chips">{DESIGNS.map(([key, label]) => <button key={key} aria-pressed={style.design === key} onClick={() => onChange(preset(key), '')}>{label}</button>)}</div></fieldset>
       <fieldset><legend>Lettering</legend><div className="chips">{FONTS.map(([key, label]) => <button key={key} className={`f-${key}`} aria-pressed={style.font === key} onClick={() => onChange({ ...style, font: key }, '')}>{label}</button>)}</div></fieldset>
       <fieldset><legend>Colours</legend><div className="colors">{COLORS.map(([key, label]) => (
         <label key={key}><input type="color" value={style.colors[key]} onChange={(e) => onChange({ ...style, colors: { ...style.colors, [key]: e.target.value } }, key)} />{label}</label>

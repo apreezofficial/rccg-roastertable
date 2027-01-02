@@ -53,3 +53,31 @@
 .d-board td.blank { border-style: dashed; opacity: .4; }
 .d-board .date { display: inline-block; min-width: 19px; margin: 0 3px 3px 0; padding: 2px 4px; background: #fff6e3; color: #1b100b; font-family: 'Bowlby One', sans-serif; font-weight: 400; font-size: 14px; line-height: 1.1; text-align: center; }
 .d-board .programme, .d-board .duties b { font-weight: 700; }
+
+/* Vestry: duties in two columns, quiet lines, empty days step back */
+.d-vestry { padding: 0 0 20px; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.d-vestry header { margin: 0; padding: 22px 32px 20px; background: var(--s-headBg); text-align: left; }
+.d-vestry h1 { margin: 0; font-size: 36px; font-weight: 850; letter-spacing: -.01em; line-height: 1; }
+.d-vestry header p { margin-top: 10px; color: var(--s-headText); font-size: 16px; }
+.d-vestry header p > span { margin-right: 14px; }
+.d-vestry th { padding: 9px 4px 8px; border: 0; background: none; color: var(--s-role); font-size: 11.5px; font-weight: 800; overflow-wrap: normal; }
+.d-vestry th:first-child { padding-left: 32px; text-align: left; }
+.d-vestry td { padding: 9px 10px 10px; border: 0 solid var(--s-border); border-width: 1px 0 0 1px; }
+.d-vestry td:first-child { padding-left: 32px; border-left: 0; }
+.d-vestry tr:last-child td { border-bottom-width: 1px; }
+.d-vestry .date { color: var(--s-role); font-size: 21px; font-weight: 850; line-height: 1; }
+.d-vestry .free .date { color: var(--s-text); font-size: 16px; font-weight: 600; opacity: .5; }
+.d-vestry .programme { color: var(--s-role); font-weight: 800; }
+.d-vestry .sunday .day { display: flex; align-items: baseline; gap: 9px; margin-bottom: 5px; }
+.d-vestry td:not(.sunday) .programme { margin-top: 5px; font-size: 13px; }
+.d-vestry td:not(.sunday) .duties { font-size: 17px; font-weight: 700; }
+.d-vestry .sunday .duty-rows { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+.d-vestry .sunday .duties { padding: 0; gap: 0 12px; }
+.d-vestry .sunday .duty { display: grid; grid-template-columns: 41px 1fr; }
+.d-vestry .duties b { font-weight: 800; font-size: 14px; line-height: 20px; }
+.d-vestry footer { margin: 13px 32px 0; padding: 0; text-indent: 0; font-size: 13px; }
+.d-vestry footer > b:has(+ dl) { display: none; }
+.d-vestry dl { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 3px 16px; margin: 0; }
+.d-vestry dl div { display: grid; grid-template-columns: 33px auto; }
+.d-vestry dt { color: var(--s-noteLabel); font-weight: 800; }
+.d-vestry dd { margin: 0; }

@@ -2,7 +2,7 @@
 export type Line = { role: string; name: string; beside: boolean; weeks?: number[] };
 export type Cell = { title: string; lines: Line[] };
 export type Heading = { label: string; value: string; tint: boolean };
-export type Design = 'classic' | 'adire' | 'harvest' | 'board';
+export type Design = 'vestry' | 'classic' | 'adire' | 'harvest' | 'board';
 export type Font = 'serif' | 'sans' | 'slab';
 export type ColorKey =
   | 'paper' | 'title' | 'label' | 'text' | 'role' | 'border'
@@ -74,6 +74,12 @@ export const fillTitle = (title: string, year: number, month: number) =>
 const TIME = /(\d{1,2}(?::\d{2})?(?:\s*[-–]\s*\d{1,2}(?::\d{2})?)?\s*(?:am|pm|mins?|minutes|hours?|hrs?)\b)/i;
 /** Splits a note so its times can be coloured. Odd items are times. */
 export const splitTimes = (note: string) => note.split(TIME);
+
+/** Reads a note such as "OH- OPEN HEAVEN, B- BENEDICTION" as pairs, or null when it is ordinary writing. */
+export function legendOf(note: string): [string, string][] | null {
+  const parts = note.split(',').map((p) => p.trim().match(/^([A-Z]{1,5})\s*[-–:]\s*(.+)$/));
+  return parts.length > 2 && parts.every(Boolean) ? parts.map((m) => [m![1], m![2]]) : null;
+}
 
 /** How many duties each person has in the month, busiest first. */
 export function dutyCount(doc: RosterDoc): [string, number][] {

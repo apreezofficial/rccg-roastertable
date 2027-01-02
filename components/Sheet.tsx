@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { fillTitle, splitTimes, WEEKDAYS, weeksOf, type Cell, type Line, type RosterDoc } from '@/lib/roster';
+import { fillTitle, legendOf, splitTimes, WEEKDAYS, weeksOf, type Cell, type Line, type RosterDoc } from '@/lib/roster';
 import { Cloth } from './Cloth';
 import './sheet.css';
 
@@ -18,13 +18,14 @@ function Duties({ cell }: { cell: Cell }) {
     if (line.beside && rows.length) rows[rows.length - 1].push(line);
     else rows.push([line]);
   }
-  return <>{rows.map((row, i) => <div className="duties" key={i}>{row.map((line, j) => <Duty key={j} line={line} />)}</div>)}</>;
+  return <div className="duty-rows" style={{ '--rows': Math.ceil(rows.length / 2) } as CSSProperties}>{rows.map((row, i) => <div className="duties" key={i}>{row.map((line, j) => <Duty key={j} line={line} />)}</div>)}</div>;
 }
 
 export function Sheet({ doc, selected, changed, onPick }: Props) {
   const { style } = doc;
   // Headings wait off the page until they have something to say.
   const headings = doc.header.filter((h) => h.value.trim());
+  const legend = style.design === 'vestry' ? legendOf(doc.note) : null;
   const total = style.widths.reduce((a, b) => a + b, 0);
   const vars = Object.fromEntries(Object.entries(style.colors).map(([key, value]) => [`--s-${key}`, value])) as CSSProperties;
   return (
@@ -46,7 +47,7 @@ export function Sheet({ doc, selected, changed, onPick }: Props) {
             <tr key={w}>{week.map((day, i) => {
               if (!day) return <td key={i} className="blank" />;
               const cell = doc.cells[day];
-              const classes = [day === selected && 'picked', changed?.has(day) && 'changed', i === 0 && 'sunday'].filter(Boolean).join(' ');
+              const classes = [!cell?.title && !cell?.lines.length && 'free', day === selected && 'picked', changed?.has(day) && 'changed', i === 0 && 'sunday'].filter(Boolean).join(' ');
               const pick = onPick && {
                 onClick: () => onPick(day),
                 onKeyDown: (e: React.KeyboardEvent) => {
@@ -65,7 +66,9 @@ export function Sheet({ doc, selected, changed, onPick }: Props) {
         </tbody>
       </table>
       {(doc.note || doc.noteLabel) && (
-        <footer>{doc.noteLabel && <b>{doc.noteLabel}: </b>}{splitTimes(doc.note).map((part, i) => (i % 2 ? <i key={i}>{part}</i> : part))}</footer>
+        <footer>{doc.noteLabel && <b>{doc.noteLabel}: </b>}{legend
+          ? <dl>{legend.map(([code, words], i) => <div key={i}><dt>{code}</dt><dd>{words}</dd></div>)}</dl>
+          : splitTimes(doc.note).map((part, i) => (i % 2 ? <i key={i}>{part}</i> : part))}</footer>
       )}
     </div>
   );

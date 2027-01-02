@@ -21,32 +21,32 @@
     }
    ],
    "noteLabel": "NB",
-   "note": "OH- OPEN HEAVEN, OP- OPENING PRAYER, T- TESTIMONY, CHT- CONGREGATIONAL HYMN & TITHE, CP- CORPORATE PRAYER, A- ANNOUNCEMENT, O- OFFERING, M- MESSAGE, TH- THANKSGIVING, B- BENEDICTION",
+   "note": "OH- OPEN HEAVEN, OP- OPENING PRAYER, T- TESTIMONY, CHT- CONGREGATIONAL HYMN & TITLE, CP- CORPORATE PRAYER, A- ANNOUNCEMENT, O- OFFERING, M- MESSAGE, TH- THANKSGIVING, B- BENEDICTION",
    "style": {
-    "design": "classic",
-    "font": "serif",
+    "design": "vestry",
+    "font": "sans",
     "colors": {
      "paper": "#ffffff",
-     "title": "#000000",
-     "label": "#45a9e0",
-     "text": "#000000",
-     "role": "#a61c1c",
-     "border": "#000000",
-     "headBg": "#ffffff",
-     "headText": "#000000",
-     "sunday": "#ffffff",
-     "noteLabel": "#e8291c",
-     "note": "#0b1f5c",
-     "time": "#3fa653"
+     "title": "#ffffff",
+     "label": "#f2c14e",
+     "text": "#2a1520",
+     "role": "#8a1c4a",
+     "border": "#dcc8d1",
+     "headBg": "#5b1433",
+     "headText": "#ffffff",
+     "sunday": "#fbf4f7",
+     "noteLabel": "#8a1c4a",
+     "note": "#4a3540",
+     "time": "#8a1c4a"
     },
     "widths": [
-     25,
-     10,
-     15,
-     11.5,
-     15,
-     10,
-     11
+     37,
+     7.6,
+     16,
+     7.6,
+     16,
+     7.6,
+     8.2
     ]
    },
    "week": [
@@ -190,7 +190,7 @@
     }
    ],
    "noteLabel": "NB",
-   "note": "OH- OPEN HEAVEN, OP- OPENING PRAYER, T- TESTIMONY, CHT- CONGREGATIONAL HYMN & TITHE, CP- CORPORATE PRAYER, A- ANNOUNCEMENT, O- OFFERING, M- MESSAGE, TH- THANKSGIVING, B- BENEDICTION",
+   "note": "OH- OPEN HEAVEN, OP- OPENING PRAYER, T- TESTIMONY, CHT- CONGREGATIONAL HYMN & TITLE, CP- CORPORATE PRAYER, A- ANNOUNCEMENT, O- OFFERING, M- MESSAGE, TH- THANKSGIVING, B- BENEDICTION",
    "style": {
     "design": "adire",
     "font": "sans",
@@ -359,7 +359,7 @@
     }
    ],
    "noteLabel": "NB",
-   "note": "OH- OPEN HEAVEN, OP- OPENING PRAYER, T- TESTIMONY, CHT- CONGREGATIONAL HYMN & TITHE, CP- CORPORATE PRAYER, A- ANNOUNCEMENT, O- OFFERING, M- MESSAGE, TH- THANKSGIVING, B- BENEDICTION",
+   "note": "OH- OPEN HEAVEN, OP- OPENING PRAYER, T- TESTIMONY, CHT- CONGREGATIONAL HYMN & TITLE, CP- CORPORATE PRAYER, A- ANNOUNCEMENT, O- OFFERING, M- MESSAGE, TH- THANKSGIVING, B- BENEDICTION",
    "style": {
     "design": "harvest",
     "font": "slab",
@@ -528,7 +528,7 @@
     }
    ],
    "noteLabel": "NB",
-   "note": "OH- OPEN HEAVEN, OP- OPENING PRAYER, T- TESTIMONY, CHT- CONGREGATIONAL HYMN & TITHE, CP- CORPORATE PRAYER, A- ANNOUNCEMENT, O- OFFERING, M- MESSAGE, TH- THANKSGIVING, B- BENEDICTION",
+   "note": "OH- OPEN HEAVEN, OP- OPENING PRAYER, T- TESTIMONY, CHT- CONGREGATIONAL HYMN & TITLE, CP- CORPORATE PRAYER, A- ANNOUNCEMENT, O- OFFERING, M- MESSAGE, TH- THANKSGIVING, B- BENEDICTION",
    "style": {
     "design": "board",
     "font": "slab",
@@ -718,11 +718,11 @@
     "widths": [
      24,
      10.5,
-     11,
-     16.5,
-     12.5,
-     12.5,
-     13
+     13.5,
+     14.5,
+     13.5,
+     11.5,
+     12.5
     ]
    },
    "week": [

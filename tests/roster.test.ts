@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { daysIn, dutyCount, fillTitle, fromTemplate, moveMonth, splitTimes, weeksOf, withRoles, type TemplateDoc } from '../lib/roster';
+import { daysIn, dutyCount, fillTitle, fromTemplate, legendOf, moveMonth, splitTimes, weeksOf, withRoles, type TemplateDoc } from '../lib/roster';
 
 const seeds = JSON.parse(readFileSync('backend/seed/templates.json', 'utf8')) as { name: string; doc: TemplateDoc }[];
 const template = seeds.find((t) => t.name === 'Wednesday Calendar')!.doc;
@@ -62,4 +62,12 @@ test('the default template gives January 2027 its Sundays, roles and weekdays', 
   assert.deepEqual(Object.keys(cells).filter((d) => cells[Number(d)].title === 'FAITH CLINIC').map(Number), [7, 14, 21, 28]);
   assert.ok(!('weeks' in cells[3].lines[2]));
   assert.ok(seeds.every((t) => t.doc.week.every((w) => w.lines.every((l) => l.name === ''))));
+});
+
+test('a list of codes becomes a legend, ordinary notes do not', () => {
+  const legend = legendOf(seeds[0].doc.note)!;
+  assert.equal(legend.length, 10);
+  assert.deepEqual(legend[3], ['CHT', 'CONGREGATIONAL HYMN & TITLE']);
+  assert.equal(legendOf(template.note), null);
+  assert.equal(legendOf('Come early, please'), null);
 });

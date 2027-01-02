@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // Every roster and template passes through here before it is stored, whoever wrote it: a person or the AI.
 
-const DESIGNS = ['classic', 'adire', 'harvest', 'board'];
+const DESIGNS = ['vestry', 'classic', 'adire', 'harvest', 'board'];
 const FONTS = ['serif', 'sans', 'slab'];
 const COLORS = ['paper', 'title', 'label', 'text', 'role', 'border', 'headBg', 'headText', 'sunday', 'noteLabel', 'note', 'time'];
 
