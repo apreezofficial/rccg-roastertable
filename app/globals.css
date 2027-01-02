@@ -5,7 +5,7 @@ h1, h2, p { margin: 0; text-wrap: pretty; }
 h1, .month { font: 400 26px/1.1 'Bowlby One', sans-serif; color: var(--dye); }
 h2 { font-size: 18px; line-height: 1.25; font-weight: 750; }
 button, input, select, textarea { font: inherit; color: inherit; }
-button, summary, select { cursor: pointer; }
+button, select { cursor: pointer; }
 button:disabled { cursor: default; opacity: .45; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 a { color: var(--indigo); }
@@ -132,13 +132,14 @@ dialog::backdrop { background: #0b1233b3; }
 .line { display: grid; grid-template-columns: 68px 1fr 34px; gap: 6px; align-items: start; }
 .line-head { font-size: 14.5px; font-weight: 700; }
 .line .role { font-weight: 800; color: #a61c1c; }
-.more { display: contents; }
-.more summary { display: grid; place-items: center; height: 42px; border-radius: 4px; list-style: none; font-size: 20px; }
-.more summary::-webkit-details-marker { display: none; }
-.more summary:hover { background: var(--wash); }
-.more > div { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; }
-.more > div button, .chips button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--wash); font-weight: 650; font-size: 14.5px; }
-.more > div button[aria-pressed='true'], .chips button[aria-pressed='true'] { background: var(--dye); color: #fff; }
+.dots { height: 42px; padding: 0; border: 0; border-radius: 4px; background: none; font-size: 20px; }
+.dots:hover, .dots[aria-expanded='true'] { background: var(--wash); }
+.more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 6px; }
+.more button, .chips button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 4px; background: var(--wash); font-weight: 650; font-size: 14.5px; }
+.more button[aria-pressed='true'], .chips button[aria-pressed='true'] { background: var(--dye); color: #fff; }
+.weeks { display: flex; gap: 4px; }
+.weeks button { padding: 0 10px; }
+.line.off > input { opacity: .45; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; }
 .stack { display: grid; gap: 8px; }
 .heading { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; margin-bottom: 18px; }

@@ -78,9 +78,12 @@ status('setup', 200, $super->call('POST', 'setup', $admin + ['code' => $code]));
 status('setup cannot run twice', 403, (new Client($api))->call('POST', 'setup', $admin + ['code' => $code]));
 
 $templates = status('templates', 200, $super->call('GET', 'templates'))['templates'];
-check('four templates, first is default', count($templates) === 4 && $templates[0]['isDefault']);
+check('five templates, first is default', count($templates) === 5 && $templates[0]['isDefault']);
 $base = $templates[0]['doc'];
-check('Sunday keeps both P roles', array_column($base['week'][0]['lines'], 'role') === ['OH', 'P', 'TO', 'OP', 'T', 'P', 'B', 'A']);
+check('Thanksgiving-only roles are kept', array_column($base['week'][0]['lines'], 'weeks', 'role') === ['T' => [1], 'TH' => [1]]);
+$odd = $base;
+$odd['week'][0]['lines'][0]['weeks'] = [6];
+status('a role in a 6th week', 422, $super->call('POST', 'templates', ['name' => 'Odd', 'doc' => $odd]));
 $doc = ['year' => 2027, 'month' => 2, 'cells' => ['7' => ['title' => 'THANKSGIVING', 'lines' => [['role' => 'OH', 'name' => 'Ada']]]]] + array_diff_key($base, ['week' => 1]);
 
 $youth = status('add a service', 200, $super->call('POST', 'services', ['name' => 'Youth']))['services'][1]['id'];
@@ -142,7 +145,7 @@ $png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADU
 $r = status('real picture', 200, $ai('', ['image' => $png]));
 check('pictures go to the vision model', str_contains($r['doc']['title'], 'qwen'));
 $r = status('AI edits a template', 200, $super->call('POST', 'ai', ['kind' => 'template', 'id' => 1, 'doc' => $base, 'instruction' => 'week']));
-check('template roles are kept', $r['doc']['week'][3]['titles'] === ['BIBLE STUDY'] && count($r['doc']['week'][3]['lines']) === 1);
+check('template roles are kept', $r['doc']['week'][2]['titles'] === ['BIBLE STUDY'] && count($r['doc']['week'][2]['lines']) === 1);
 for ($i = 0; $i < 12 && ($last = $ai('name'))[0] === 200; $i++);
 status('AI hourly limit', 429, $last);
 

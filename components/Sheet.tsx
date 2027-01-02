@@ -23,6 +23,8 @@ function Duties({ cell }: { cell: Cell }) {
 
 export function Sheet({ doc, selected, changed, onPick }: Props) {
   const { style } = doc;
+  // Headings wait off the page until they have something to say.
+  const headings = doc.header.filter((h) => h.value.trim());
   const total = style.widths.reduce((a, b) => a + b, 0);
   const vars = Object.fromEntries(Object.entries(style.colors).map(([key, value]) => [`--s-${key}`, value])) as CSSProperties;
   return (
@@ -30,8 +32,8 @@ export function Sheet({ doc, selected, changed, onPick }: Props) {
       <header>
         {style.design === 'adire' && <Cloth pattern={1} className="sheet-cloth" />}
         <h1>{fillTitle(doc.title, doc.year, doc.month)}</h1>
-        {doc.header.length > 0 && (
-          <p>{doc.header.map((h, i) => (
+        {headings.length > 0 && (
+          <p>{headings.map((h, i) => (
             <span key={i}>{h.label && <b>{h.label}: </b>}<span className={h.tint ? 'tint' : undefined}>{h.value}</span> </span>
           ))}</p>
         )}

@@ -12,7 +12,7 @@ $answer = match (true) {
     $request === 'badcolor' => $reply(['style' => ['colors' => ['paper' => 'red;}body{display:none']]]),
     $request === 'badday' => $reply(['cells' => ['31' => ['title' => 'NO SUCH DAY', 'lines' => []]]]),
     $request === 'sneaky' => $reply(['year' => 1999, 'serviceId' => 9, 'cells' => []]),
-    $request === 'week' => $reply(['week' => ['3' => ['titles' => ['BIBLE STUDY']]]]),
+    $request === 'week' => $reply(['week' => ['2' => ['titles' => ['BIBLE STUDY']]]]),
     $request === 'style' => $reply(['style' => ['design' => 'adire', 'colors' => ['paper' => '#FFEECC']]]),
     $request === 'down' => null,
     default => 'Sure! Here is your roster',

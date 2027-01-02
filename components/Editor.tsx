@@ -80,8 +80,9 @@ function Editor({ kind, id, start }: { kind: Kind; id: number; start: Loaded }) 
     if (proposed) for (let d = 1; d <= 31; d++) if (JSON.stringify(proposed.cells[d]) !== JSON.stringify(sheet.cells[d])) days.add(d);
     return days;
   }, [proposed, sheet]);
-  const cell: Cell = sheet.cells[day] ?? { title: '', lines: [] };
   const weekday = weekdayOf(sheet.year, sheet.month, day);
+  // A template's panel shows every role for the weekday, including ones for other weeks.
+  const cell: Cell = isRoster(doc) ? doc.cells[day] ?? { title: '', lines: [] } : { title: doc.week[weekday].titles[nth(day)] ?? '', lines: doc.week[weekday].lines };
 
   function setCell(next: Cell, key: string) {
     if (isRoster(doc)) return change({ ...doc, cells: { ...doc.cells, [day]: next } }, `${day}${key}`);

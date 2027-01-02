@@ -33,17 +33,26 @@ function clean_list(mixed $value, int $max, string $what): array
     return $value;
 }
 
-function clean_lines(mixed $lines): array
+/** Template lines may say which weeks of the month they are for. No weeks means every week. */
+function clean_lines(mixed $lines, bool $template = false): array
 {
-    return array_map(static function ($line) {
+    return array_map(static function ($line) use ($template) {
         if (!is_array($line)) {
             throw new ApiError(422, 'A role is not valid.');
         }
+        $weeks = $template ? clean_list($line['weeks'] ?? [], 5, 'Weeks') : [];
+        foreach ($weeks as $week) {
+            if (!is_int($week) || $week < 1 || $week > 5) {
+                throw new ApiError(422, 'Weeks must be from 1 to 5.');
+            }
+        }
+        $weeks = array_values(array_unique($weeks));
+        sort($weeks);
         return [
             'role' => clean_text($line['role'] ?? '', 24, 'Role'),
             'name' => clean_text($line['name'] ?? '', 80, 'Name'),
             'beside' => ($line['beside'] ?? false) === true,
-        ];
+        ] + ($weeks && count($weeks) < 5 ? ['weeks' => $weeks] : []);
     }, clean_list($lines, 20, 'Roles'));
 }
 
@@ -101,7 +110,7 @@ function clean_doc(string $kind, mixed $doc): array
         }
         $clean['week'] = array_map(static fn ($day) => [
             'titles' => array_map(static fn ($t) => clean_text($t, 80, 'Programme'), clean_list($day['titles'] ?? null, 5, 'Programmes')),
-            'lines' => clean_lines($day['lines'] ?? null),
+            'lines' => clean_lines($day['lines'] ?? null, true),
         ], $week);
         return $clean;
     }

@@ -51,7 +51,7 @@ function db(): PDO
     ]);
     $pdo->exec('PRAGMA busy_timeout = 5000');
     $pdo->exec('PRAGMA foreign_keys = ON');
-    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() === 0) {
+    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 2) {
         migrate($pdo);
     }
     return $pdo;
@@ -61,7 +61,10 @@ function migrate(PDO $pdo): void
 {
     $pdo->exec('BEGIN IMMEDIATE');
     try {
-        if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() === 0) {
+        $version = (int) $pdo->query('PRAGMA user_version')->fetchColumn();
+        $seeds = json_decode((string) file_get_contents(dirname(__DIR__) . '/seed/templates.json'), true, flags: JSON_THROW_ON_ERROR);
+        $add = static fn (array $values) => $pdo->prepare('INSERT INTO templates (name, doc, is_default, updated_at) VALUES (?, ?, ?, ?)')->execute($values);
+        if ($version === 0) {
             $pdo->exec(<<<'SQL'
                 CREATE TABLE users (
                     id INTEGER PRIMARY KEY, name TEXT NOT NULL, login TEXT NOT NULL UNIQUE,
@@ -88,14 +91,21 @@ function migrate(PDO $pdo): void
                 CREATE TABLE hits (bucket TEXT NOT NULL, at INTEGER NOT NULL);
                 CREATE INDEX hits_bucket ON hits(bucket, at);
                 SQL);
-            $seeds = json_decode((string) file_get_contents(dirname(__DIR__) . '/seed/templates.json'), true, flags: JSON_THROW_ON_ERROR);
-            $add = $pdo->prepare('INSERT INTO templates (name, doc, is_default, updated_at) VALUES (?, ?, ?, ?)');
             foreach ($seeds as $i => $seed) {
-                $add->execute([$seed['name'], encode_doc(clean_doc('template', $seed['doc'])), $i === 0 ? 1 : 0, time()]);
+                $add([$seed['name'], encode_doc(clean_doc('template', $seed['doc'])), $i === 0 ? 1 : 0, time()]);
             }
             $pdo->exec("INSERT INTO services (name) VALUES ('Main Church')");
-            $pdo->exec('PRAGMA user_version = 1');
+        } elseif ($version === 1) {
+            // New Sundays and roles. Templates someone has edited (version above 1) are left alone.
+            $pdo->prepare("UPDATE templates SET name = 'Wednesday Calendar' WHERE name = ? AND version = 1")->execute([$seeds[0]['name']]);
+            $pdo->exec('UPDATE templates SET is_default = 0');
+            $add([$seeds[0]['name'], encode_doc(clean_doc('template', $seeds[0]['doc'])), 1, time()]);
+            $renew = $pdo->prepare('UPDATE templates SET doc = ?, version = 2, updated_at = ? WHERE name = ? AND version = 1');
+            foreach (array_slice($seeds, 1, 3) as $seed) {
+                $renew->execute([encode_doc(clean_doc('template', $seed['doc'])), time(), $seed['name']]);
+            }
         }
+        $pdo->exec('PRAGMA user_version = 2');
         $pdo->exec('COMMIT');
     } catch (Throwable $e) {
         $pdo->exec('ROLLBACK');

@@ -33,7 +33,7 @@ function ai_prompt(string $kind, array $doc): string
         }
         $part = '"cells": {"<day of month>": {"title":"programme","lines":[' . $line . ']}}. A day you include replaces its old lines, so repeat the lines you are keeping. Use null to empty a day. Days in this month: ' . implode(', ', $days) . '.';
     } else {
-        $part = '"week": {"<0 Sunday to 6 Saturday>": {"titles":["programme for the 1st, 2nd, 3rd, 4th, 5th such day of the month"],"lines":[' . $line . ']}}. Lines are the roles for every such day. Leave names empty unless the same person always serves.';
+        $part = '"week": {"<0 Sunday to 6 Saturday>": {"titles":["programme for the 1st, 2nd, 3rd, 4th, 5th such day of the month"],"lines":[' . $line . ']}}. Lines are the roles for every such day. Add "weeks":[1] to a line that is only for the 1st such day of the month, and so on; keep any "weeks" already there. Leave names empty unless the same person always serves.';
     }
     return <<<TEXT
         You edit a church ministers' calendar. Reply with one JSON object only:

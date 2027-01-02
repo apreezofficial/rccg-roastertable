@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { daysIn, dutyCount, fillTitle, fromTemplate, moveMonth, splitTimes, weeksOf, withRoles, type TemplateDoc } from '../lib/roster';
 
-const template = JSON.parse(readFileSync('backend/seed/templates.json', 'utf8'))[0].doc as TemplateDoc;
+const seeds = JSON.parse(readFileSync('backend/seed/templates.json', 'utf8')) as { name: string; doc: TemplateDoc }[];
+const template = seeds.find((t) => t.name === 'Wednesday Calendar')!.doc;
 
 test('June 2025 matches the printed calendar', () => {
   const weeks = weeksOf(2025, 6);
@@ -49,4 +50,16 @@ test('copied roles keep names', () => {
   assert.deepEqual(names(['OH', 'P', 'P', 'ANN']), ['Ada', '', 'Bola', 'Chidi']);
   assert.deepEqual(names(['A', 'OH', 'P', 'P']), ['Chidi', 'Ada', '', 'Bola']);
   assert.deepEqual(names(['OH', 'CHOIR', 'P', 'P', 'A']), ['Ada', '', '', 'Bola', 'Chidi']);
+});
+
+test('the default template gives January 2027 its Sundays, roles and weekdays', () => {
+  const { cells } = fromTemplate(seeds[0].doc, 2027, 1);
+  assert.deepEqual([3, 10, 17, 24, 31].map((d) => cells[d].title), ['THANKSGIVING SERVICE', 'MEGA SUNDAY/SALVATION SERVICE', 'YOUTH/BREAKTHROUGH SERVICE', 'ANOINTING SERVICE', 'ANOINTING SERVICE']);
+  const roles = (d: number) => cells[d].lines.map((l) => l.role).join(' ');
+  assert.equal(roles(3), 'OH OP T CHT CP A O M TH B');
+  for (const d of [10, 17, 24, 31]) assert.equal(roles(d), 'OH OP CHT CP A O M B');
+  assert.deepEqual(Object.keys(cells).filter((d) => cells[Number(d)].title === 'DIGGING DEEP').map(Number), [5, 12, 19, 26]);
+  assert.deepEqual(Object.keys(cells).filter((d) => cells[Number(d)].title === 'FAITH CLINIC').map(Number), [7, 14, 21, 28]);
+  assert.ok(!('weeks' in cells[3].lines[2]));
+  assert.ok(seeds.every((t) => t.doc.week.every((w) => w.lines.every((l) => l.name === ''))));
 });

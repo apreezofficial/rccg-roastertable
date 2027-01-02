@@ -1,4 +1,5 @@
-export type Line = { role: string; name: string; beside: boolean };
+/** weeks is only used in templates: [1] means just the 1st such day of the month. Without it, every week. */
+export type Line = { role: string; name: string; beside: boolean; weeks?: number[] };
 export type Cell = { title: string; lines: Line[] };
 export type Heading = { label: string; value: string; tint: boolean };
 export type Design = 'classic' | 'adire' | 'harvest' | 'board';
@@ -32,12 +33,15 @@ export function weeksOf(year: number, month: number): number[][] {
 
 const page = ({ title, header, noteLabel, note, style }: Page): Page => ({ title, header, noteLabel, note, style });
 
+export const onWeek = (line: Line, week: number) => !line.weeks?.length || line.weeks.includes(week);
+
 export function fromTemplate(template: TemplateDoc, year: number, month: number): RosterDoc {
   const cells: Record<number, Cell> = {};
   for (let day = 1; day <= daysIn(year, month); day++) {
     const plan = template.week[weekdayOf(year, month, day)];
     const title = plan.titles[nth(day)] ?? '';
-    if (title || plan.lines.length) cells[day] = { title, lines: plan.lines.map((line) => ({ ...line })) };
+    const lines = plan.lines.filter((l) => onWeek(l, nth(day) + 1)).map(({ role, name, beside }) => ({ role, name, beside }));
+    if (title || lines.length) cells[day] = { title, lines };
   }
   return { ...page(template), year, month, cells };
 }

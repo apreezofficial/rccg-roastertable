@@ -1,6 +1,6 @@
 'use client';
-import { useId } from 'react';
-import { dutyCount, WEEKDAYS, type Cell, type ColorKey, type Design, type Font, type Heading, type Line, type RosterDoc, type Style, type TemplateDoc } from '@/lib/roster';
+import { useId, useState } from 'react';
+import { dutyCount, onWeek, WEEKDAYS, type Cell, type ColorKey, type Design, type Font, type Heading, type Line, type RosterDoc, type Style, type TemplateDoc } from '@/lib/roster';
 import { Field } from './ui';
 
 const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th'];
@@ -11,8 +11,14 @@ export function DayPanel({ day, weekday, cell, people, template, onChange, onSte
   onChange: (cell: Cell, key: string) => void; onStep: (by: number) => void; onCopyRoles: () => void;
 }) {
   const names = useId();
+  const [open, setOpen] = useState(-1);
   const setLine = (i: number, part: Partial<Line>, key: string) => onChange({ ...cell, lines: cell.lines.map((l, n) => (n === i ? { ...l, ...part } : l)) }, `${key}${i}`);
   const week = ORDINALS[Math.floor((day - 1) / 7)];
+  const toggleWeek = (i: number, n: number) => {
+    const now = [1, 2, 3, 4, 5].filter((w) => onWeek(cell.lines[i], w));
+    const next = now.includes(n) ? now.filter((w) => w !== n) : [...now, n].sort();
+    if (next.length) setLine(i, { weeks: next.length === 5 ? undefined : next }, '');
+  };
   return (
     <>
       <div className="day-head">
@@ -25,22 +31,24 @@ export function DayPanel({ day, weekday, cell, people, template, onChange, onSte
       <div className="lines">
         {cell.lines.length > 0 && <div className="line line-head" aria-hidden="true"><span>Role</span><span>{template ? 'Usual person' : 'Name'}</span></div>}
         {cell.lines.map((line, i) => (
-          <div className="line" key={i}>
+          <div className={onWeek(line, Math.floor((day - 1) / 7) + 1) ? 'line' : 'line off'} key={i}>
             <input className="role" value={line.role} maxLength={24} aria-label={`Role ${i + 1}`} onChange={(e) => setLine(i, { role: e.target.value }, 'role')} />
             <input value={line.name} maxLength={80} list={names} autoComplete="off" aria-label={`Name for ${line.role || `role ${i + 1}`}`} onChange={(e) => setLine(i, { name: e.target.value }, 'name')} />
-            <details className="more" name="line"><summary aria-label={`More for ${line.role || `role ${i + 1}`}`}>⋯</summary><div>
-              <button disabled={i === 0} onClick={() => onChange({ ...cell, lines: move(cell.lines, i, i - 1) }, '')}>Up</button>
-              <button disabled={i === cell.lines.length - 1} onClick={() => onChange({ ...cell, lines: move(cell.lines, i, i + 1) }, '')}>Down</button>
+            <button className="dots" aria-expanded={open === i} aria-label={`More for ${line.role || `role ${i + 1}`}`} onClick={() => setOpen(open === i ? -1 : i)}>⋯</button>
+            {open === i && <div className="more">
+              <button disabled={i === 0} onClick={() => { onChange({ ...cell, lines: move(cell.lines, i, i - 1) }, ''); setOpen(i - 1); }}>Up</button>
+              <button disabled={i === cell.lines.length - 1} onClick={() => { onChange({ ...cell, lines: move(cell.lines, i, i + 1) }, ''); setOpen(i + 1); }}>Down</button>
               <button aria-pressed={line.beside} disabled={i === 0} onClick={() => setLine(i, { beside: !line.beside }, '')}>Same row</button>
-              <button onClick={() => onChange({ ...cell, lines: cell.lines.filter((_, n) => n !== i) }, '')}>Remove</button>
-            </div></details>
+              <button onClick={() => { onChange({ ...cell, lines: cell.lines.filter((_, n) => n !== i) }, ''); setOpen(-1); }}>Remove</button>
+              {template && <div className="weeks" role="group" aria-label="Weeks of the month">{ORDINALS.map((o, n) => <button key={o} aria-pressed={onWeek(line, n + 1)} onClick={() => toggleWeek(i, n + 1)}>{o}</button>)}</div>}
+            </div>}
           </div>
         ))}
       </div>
       <div className="stack">
         <button className="btn quiet" disabled={cell.lines.length >= 20} onClick={() => onChange({ ...cell, lines: [...cell.lines, { role: '', name: '', beside: false }] }, '')}>Add role</button>
         {template
-          ? cell.lines.length > 0 && <small>These roles are used on every {WEEKDAYS[weekday]}.</small>
+          ? cell.lines.length > 0 && <small>Roles are for every {WEEKDAYS[weekday]}. Tap ⋯ to pick only some weeks. Faded ones are not on the {week}.</small>
           : cell.lines.length > 0 && <button className="btn quiet" onClick={onCopyRoles}>Use these roles every {WEEKDAYS[weekday]}</button>}
       </div>
     </>

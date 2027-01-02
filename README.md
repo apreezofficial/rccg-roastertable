@@ -2,7 +2,7 @@
 
 Make, print and share monthly ministers' rosters. Next.js and TypeScript on the front, plain PHP with SQLite behind it.
 
-- Four templates: Ministers' Calendar (the default), Adire, Harvest and Hymn Board
+- Templates: Ministers' Calendar (the default), Adire, Harvest, Hymn Board and Wednesday Calendar
 - A super admin who runs templates, services and administrators
 - Service admins who can only open their own services
 - Edits by AI from a sentence or a screenshot, previewed before you keep them
